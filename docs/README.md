@@ -2,9 +2,9 @@
 
 Cenários em **Gherkin** (BDD) do site [laborit.com.br](https://www.laborit.com.br/).
 
-## O que é Gherkin?
+Suite **smoke** pensada para rodar **2x por semana** (seg/qui), só leitura em produção.
 
-Linguagem legível por pessoas de negócio e por QA:
+## O que é Gherkin?
 
 | Palavra | Significado (AAA) |
 |---|---|
@@ -12,21 +12,22 @@ Linguagem legível por pessoas de negócio e por QA:
 | **Quando** (When) | Act — executa a ação |
 | **Então** / **E** (Then / And) | Assert — valida o resultado |
 
-Arquivos usam a extensão `.feature`.
-
 ## Índice
 
-| ID | Cenário | Tags | Feature |
+| ID | Cenário | Feature | Spec |
 |---|---|---|---|
-| SMOKE-001 | Homepage carrega com logo, headline e CTA | `@smoke` `@somente-leitura` | [SMOKE-001-homepage.feature](cenarios/SMOKE-001-homepage.feature) |
-| SMOKE-002 | Menu Contato abre página com canais e e-mail | `@smoke` `@somente-leitura` | [SMOKE-002-contato.feature](cenarios/SMOKE-002-contato.feature) |
+| SMOKE-001 | Homepage (logo, headline, CTA) | [SMOKE-001-homepage.feature](cenarios/SMOKE-001-homepage.feature) | `tests/smoke/home.spec.ts` |
+| SMOKE-002 | Menu Contato | [SMOKE-002-contato.feature](cenarios/SMOKE-002-contato.feature) | `tests/smoke/contact.spec.ts` |
+| SMOKE-003 | Menu principal visível | [SMOKE-003-navegacao.feature](cenarios/SMOKE-003-navegacao.feature) | `tests/smoke/nav.spec.ts` |
+| SMOKE-003b | Menu Comunidade | [SMOKE-003b-comunidade.feature](cenarios/SMOKE-003b-comunidade.feature) | `tests/smoke/comunidade.spec.ts` |
+| SMOKE-004…008 | Páginas públicas | [SMOKE-004-008-paginas-publicas.feature](cenarios/SMOKE-004-008-paginas-publicas.feature) | `tests/smoke/public-pages.spec.ts` |
 
-| Spec Playwright | Feature |
-|---|---|
-| `tests/smoke/home.spec.ts` | SMOKE-001 |
-| `tests/smoke/contact.spec.ts` | SMOKE-002 |
+## Agendamento
+
+- **GitHub Actions:** `.github/workflows/smoke.yml` — cron seg/qui 09:00 BRT (+ botão manual)
+- Em produção: apenas `@somente-leitura` — nunca enviar formulários
 
 ## Regras
 
-- Todos os cenários atuais são **somente leitura** (`@somente-leitura`).
-- Em produção: não enviar formulário de contato nem gravar dados.
+- Não preencher Contato nem Comunidade em prod
+- Preferir Chromium no agendamento (rápido o bastante para smoke)
