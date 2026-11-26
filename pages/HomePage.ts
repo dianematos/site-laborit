@@ -9,6 +9,7 @@ export class HomePage {
   readonly logo: Locator;
   readonly headline: Locator;
   readonly primaryCta: Locator;
+  readonly contactLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,10 +18,16 @@ export class HomePage {
       name: 'Construímos produtos e tecnologias que reinventam o mundo.',
     });
     this.primaryCta = page.getByRole('link', { name: 'Construa com a Lab' }).first();
+    this.contactLink = page.getByRole('link', { name: 'Contato', exact: true });
   }
 
   async open(): Promise<void> {
     await this.page.goto('/');
+  }
+
+  async goToContact(): Promise<void> {
+    await this.contactLink.click();
+    await expect(this.page).toHaveURL(/\/contato/);
   }
 
   async expectLoaded(): Promise<void> {

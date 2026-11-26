@@ -35,10 +35,12 @@ npx playwright show-report
 ```
 lab/
 ├── pages/                 # Page Objects (seletores e ações)
-│   └── HomePage.ts
+│   ├── HomePage.ts
+│   └── ContactPage.ts
 ├── tests/
 │   └── smoke/             # Smoke = checagens rápidas e só leitura
-│       └── home.spec.ts
+│       ├── home.spec.ts
+│       └── contact.spec.ts
 ├── playwright.config.ts   # baseURL e browsers
 └── package.json
 ```
@@ -60,6 +62,6 @@ Frequência sugerida para smoke: **diária** (semanal também funciona, mas demo
 
 ## Próximos passos (roadmap)
 
-- [ ] Smoke de navegação (ex.: Contato) — só leitura
+- [x] Smoke de navegação (Contato) — só leitura
 - [ ] Agendar smoke (CI) diário ou semanal
 - [ ] Expandir POM para outras páginas públicas
