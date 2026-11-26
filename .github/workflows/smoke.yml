@@ -67,24 +67,7 @@ jobs:
         if: failure()
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: |
-          if [ -z "$SLACK_WEBHOOK_URL" ]; then
-            echo "SLACK_WEBHOOK_URL secret not set — skipping Slack notify"
-            exit 0
-          fi
-          case "$SLACK_WEBHOOK_URL" in
-            https://hooks.slack.com/services/*) ;;
-            *)
-              echo "SLACK_WEBHOOK_URL must start with https://hooks.slack.com/services/"
-              exit 1
-              ;;
-          esac
-          PAYLOAD=$(printf '%s' "{
-            \"text\": \":x: *Smoke Laborit falhou*\\n• Repo: \`${{ github.repository }}\`\\n• Branch: \`${{ github.ref_name }}\`\\n• Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\\n• Issue: abra Issues com label smoke-failure\\n• Site: https://www.laborit.com.br/\"
-          }")
-          RESPONSE=$(curl -sS -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL")
-          echo "Slack response: $RESPONSE"
-          if [ "$RESPONSE" != "ok" ]; then
-            echo "Slack webhook did not return ok — check the Incoming Webhook URL"
-            exit 1
-          fi
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: node scripts/notify-slack.mjs

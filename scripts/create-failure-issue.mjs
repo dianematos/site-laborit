@@ -5,35 +5,14 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { readFailures } from './lib/failures.mjs';
 
-const resultsPath = process.env.PLAYWRIGHT_JSON_REPORT || 'test-results/results.json';
 const runUrl = process.env.GITHUB_RUN_URL || '';
 const repo = process.env.GITHUB_REPOSITORY || '';
 const site = 'https://www.laborit.com.br/';
+const failures = readFailures(process.env.PLAYWRIGHT_JSON_REPORT || 'test-results/results.json');
 
-function collectFailures(suite, out = []) {
-  for (const child of suite.suites || []) {
-    collectFailures(child, out);
-  }
-  for (const spec of suite.specs || []) {
-    for (const test of spec.tests || []) {
-      for (const result of test.results || []) {
-        if (result.status === 'failed' || result.status === 'timedOut') {
-          out.push({
-            title: spec.title,
-            file: spec.file || suite.file || '',
-            project: test.projectName || 'chromium',
-            status: result.status,
-            message: (result.error && result.error.message) || 'No error message',
-          });
-        }
-      }
-    }
-  }
-  return out;
-}
-
-function buildBody(failures) {
+function buildBody(items) {
   const lines = [
     '## Smoke Laborit — falha automática',
     '',
@@ -56,10 +35,10 @@ function buildBody(failures) {
     '',
   ];
 
-  if (failures.length === 0) {
+  if (items.length === 0) {
     lines.push('_Não foi possível ler `test-results/results.json`. Veja o log do job._');
   } else {
-    for (const failure of failures) {
+    for (const failure of items) {
       lines.push(`#### ${failure.title}`);
       lines.push(`- Arquivo: \`${failure.file}\``);
       lines.push(`- Projeto: \`${failure.project}\``);
@@ -75,14 +54,6 @@ function buildBody(failures) {
   lines.push('---');
   lines.push('_Issue criada automaticamente pelo workflow Smoke Laborit._');
   return lines.join('\n');
-}
-
-let failures = [];
-if (fs.existsSync(resultsPath)) {
-  const report = JSON.parse(fs.readFileSync(resultsPath, 'utf8'));
-  for (const suite of report.suites || []) {
-    collectFailures(suite, failures);
-  }
 }
 
 const date = new Date().toISOString().slice(0, 10);

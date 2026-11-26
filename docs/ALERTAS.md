@@ -7,7 +7,7 @@ Quando o smoke falhar no GitHub Actions (seg/qui ou run manual):
 | **E-mail** | Aviso do GitHub Actions (link do run) |
 | **Issue** | Issue com label `smoke-failure`, descrição dos cenários e como baixar evidência |
 | **Artifacts** | `playwright-report` (HTML) + `test-results` (screenshot/vídeo/JSON) |
-| **Slack** | Opcional — só se existir secret `SLACK_WEBHOOK_URL` |
+| **Slack** | Mensagem com cenário + trecho do erro (secret `SLACK_WEBHOOK_URL`) |
 
 ## Como ler o relato
 
