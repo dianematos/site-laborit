@@ -61,12 +61,15 @@ O workflow `.github/workflows/smoke.yml` dispara **seg/qui às 09:00 (BRT)**.
 | Se falhar | Canal |
 |---|---|
 | E-mail | Notificações do GitHub Actions |
-| Slack | Secret `SLACK_WEBHOOK_URL` (Incoming Webhook) |
+| Issue | Label `smoke-failure` + descrição + links |
+| Artifacts | Relatório HTML + screenshots/vídeos |
+| Slack | Opcional (`SLACK_WEBHOOK_URL`) |
 
-Setup passo a passo: [docs/ALERTAS.md](docs/ALERTAS.md).
+Setup: [docs/ALERTAS.md](docs/ALERTAS.md).
 
 ## Próximos passos
 
 - [x] Smoke Contato / Comunidade / páginas públicas
-- [x] Workflow 2x/semana + Slack on failure
-- [ ] Espelhar no GitHub + secret Slack + ativar e-mail
+- [x] Workflow 2x/semana + Issue/evidência em falha
+- [x] Repo GitHub privado (`dianematos/lab`)
+- [ ] Slack (quando quiser)

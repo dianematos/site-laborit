@@ -1,5 +1,6 @@
 # Biweekly production smoke (read-only) — Mondays and Thursdays 09:00 America/Sao_Paulo
-# Alerts: GitHub e-mail (Actions failures) + Slack Incoming Webhook (secret SLACK_WEBHOOK_URL)
+# On failure: e-mail (GitHub) + artifacts + GitHub Issue with description/evidence links
+# Optional: Slack if secret SLACK_WEBHOOK_URL is set
 name: Smoke Laborit
 
 on:
@@ -7,6 +8,10 @@ on:
     # 12:00 UTC = 09:00 BRT (UTC-3)
     - cron: '0 12 * * 1,4'
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   smoke:
@@ -39,6 +44,24 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload test-results (screenshots, videos, JSON)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Open GitHub Issue with failure description
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/create-failure-issue.mjs
 
       - name: Notify Slack on failure
         if: failure()
