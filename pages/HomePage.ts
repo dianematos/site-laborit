@@ -22,12 +22,9 @@ export class HomePage {
       name: 'Construímos produtos e tecnologias que reinventam o mundo.',
     });
     this.primaryCta = page.getByRole('link', { name: 'Construa com a Lab' }).first();
-    // Prefer header nav list items — footer/body can repeat the same link names.
-    this.contactLink = page.getByRole('listitem').filter({ hasText: 'Contato' }).getByRole('link');
-    this.comunidadeLink = page
-      .getByRole('listitem')
-      .filter({ hasText: 'Comunidade' })
-      .getByRole('link');
+    // Main nav uses list items; footer/body can repeat the same names (some with target=_blank).
+    this.contactLink = page.locator('a[href="/contato"]').filter({ hasText: 'Contato' }).first();
+    this.comunidadeLink = page.locator('a[href="/comunidade"]').filter({ hasText: 'Comunidade' }).first();
     this.empresaMenu = page.getByRole('listitem').filter({ hasText: 'Empresa' }).first();
     this.servicosMenu = page.getByRole('listitem').filter({ hasText: 'Serviços' }).first();
     this.produtosLink = page.getByText('Produtos', { exact: true }).first();
@@ -35,16 +32,30 @@ export class HomePage {
 
   async open(): Promise<void> {
     await this.page.goto('/');
+    await this.dismissCookieBannerIfPresent();
+  }
+
+  async dismissCookieBannerIfPresent(): Promise<void> {
+    const ok = this.page.getByRole('button', { name: 'Ok', exact: true });
+    if (await ok.isVisible().catch(() => false)) {
+      await ok.click();
+    }
   }
 
   async goToContact(): Promise<void> {
-    await this.contactLink.click();
-    await expect(this.page).toHaveURL(/\/contato/);
+    await this.contactLink.scrollIntoViewIfNeeded();
+    await Promise.all([
+      this.page.waitForURL(/\/contato/),
+      this.contactLink.click(),
+    ]);
   }
 
   async goToComunidade(): Promise<void> {
-    await this.comunidadeLink.click();
-    await expect(this.page).toHaveURL(/\/comunidade/);
+    await this.comunidadeLink.scrollIntoViewIfNeeded();
+    await Promise.all([
+      this.page.waitForURL(/\/comunidade/),
+      this.comunidadeLink.click(),
+    ]);
   }
 
   async expectLoaded(): Promise<void> {
