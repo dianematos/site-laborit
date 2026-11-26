@@ -1,17 +1,32 @@
 # Documentação de testes
 
-Cenários automatizados do site [laborit.com.br](https://www.laborit.com.br/).
+Cenários em **Gherkin** (BDD) do site [laborit.com.br](https://www.laborit.com.br/).
 
-| ID | Cenário | Tipo | Ambiente | Spec |
-|---|---|---|---|---|
-| [SMOKE-001](cenarios/SMOKE-001-homepage.md) | Homepage carrega com logo, headline e CTA | Smoke | Produção (só leitura) | `tests/smoke/home.spec.ts` |
-| [SMOKE-002](cenarios/SMOKE-002-contato.md) | Menu Contato abre página com canais e e-mail | Smoke | Produção (só leitura) | `tests/smoke/contact.spec.ts` |
+## O que é Gherkin?
 
-## Legenda
+Linguagem legível por pessoas de negócio e por QA:
 
-| Tipo | Objetivo |
+| Palavra | Significado (AAA) |
 |---|---|
-| **Smoke** | Checagem rápida: o essencial está no ar? |
-| **Regressão** | Cobertura maior (ainda não temos neste projeto) |
+| **Dado** (Given) | Arrange — prepara o estado |
+| **Quando** (When) | Act — executa a ação |
+| **Então** / **E** (Then / And) | Assert — valida o resultado |
 
-Todos os cenários atuais são **somente leitura** — não enviam formulário nem gravam dados.
+Arquivos usam a extensão `.feature`.
+
+## Índice
+
+| ID | Cenário | Tags | Feature |
+|---|---|---|---|
+| SMOKE-001 | Homepage carrega com logo, headline e CTA | `@smoke` `@somente-leitura` | [SMOKE-001-homepage.feature](cenarios/SMOKE-001-homepage.feature) |
+| SMOKE-002 | Menu Contato abre página com canais e e-mail | `@smoke` `@somente-leitura` | [SMOKE-002-contato.feature](cenarios/SMOKE-002-contato.feature) |
+
+| Spec Playwright | Feature |
+|---|---|
+| `tests/smoke/home.spec.ts` | SMOKE-001 |
+| `tests/smoke/contact.spec.ts` | SMOKE-002 |
+
+## Regras
+
+- Todos os cenários atuais são **somente leitura** (`@somente-leitura`).
+- Em produção: não enviar formulário de contato nem gravar dados.

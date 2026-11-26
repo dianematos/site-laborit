@@ -34,7 +34,7 @@ npx playwright show-report
 
 ```
 lab/
-├── docs/                  # Documentação dos cenários
+├── docs/                  # Cenários em Gherkin (.feature)
 │   ├── README.md          # Índice
 │   └── cenarios/          # SMOKE-001, SMOKE-002, …
 ├── pages/                 # Page Objects (seletores e ações)
