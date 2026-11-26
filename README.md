@@ -34,6 +34,9 @@ npx playwright show-report
 
 ```
 lab/
+├── docs/                  # Documentação dos cenários
+│   ├── README.md          # Índice
+│   └── cenarios/          # SMOKE-001, SMOKE-002, …
 ├── pages/                 # Page Objects (seletores e ações)
 │   ├── HomePage.ts
 │   └── ContactPage.ts
@@ -44,6 +47,8 @@ lab/
 ├── playwright.config.ts   # baseURL e browsers
 └── package.json
 ```
+
+Cenários descritos em [docs/README.md](docs/README.md).
 
 | Conceito | O que significa aqui |
 |---|---|
