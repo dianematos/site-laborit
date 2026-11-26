@@ -54,15 +54,19 @@ lab/
 
 Só **leitura**. Não envie formulário de Contato ou Comunidade.
 
-## Agendamento (2x/semana)
+## Agendamento e alertas (2x/semana)
 
-O workflow `.github/workflows/smoke.yml` dispara seg/qui às 09:00 (BRT).
+O workflow `.github/workflows/smoke.yml` dispara **seg/qui às 09:00 (BRT)**.
 
-- Se o remoto for **GitHub**, o Actions roda sozinho após o push.
-- Se o remoto for só **Cursor Origin**, use o Actions após espelhar no GitHub, ou uma Automação agendada no Cursor.
+| Se falhar | Canal |
+|---|---|
+| E-mail | Notificações do GitHub Actions |
+| Slack | Secret `SLACK_WEBHOOK_URL` (Incoming Webhook) |
+
+Setup passo a passo: [docs/ALERTAS.md](docs/ALERTAS.md).
 
 ## Próximos passos
 
 - [x] Smoke Contato / Comunidade / páginas públicas
-- [x] Workflow 2x/semana
-- [ ] Confirmar onde o cron vai rodar (GitHub Actions ou Automação Cursor)
+- [x] Workflow 2x/semana + Slack on failure
+- [ ] Espelhar no GitHub + secret Slack + ativar e-mail

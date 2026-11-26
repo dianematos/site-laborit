@@ -22,9 +22,10 @@ Suite **smoke** pensada para rodar **2x por semana** (seg/qui), só leitura em p
 | SMOKE-003b | Menu Comunidade | [SMOKE-003b-comunidade.feature](cenarios/SMOKE-003b-comunidade.feature) | `tests/smoke/comunidade.spec.ts` |
 | SMOKE-004…008 | Páginas públicas | [SMOKE-004-008-paginas-publicas.feature](cenarios/SMOKE-004-008-paginas-publicas.feature) | `tests/smoke/public-pages.spec.ts` |
 
-## Agendamento
+## Agendamento e alertas
 
 - **GitHub Actions:** `.github/workflows/smoke.yml` — cron seg/qui 09:00 BRT (+ botão manual)
+- **E-mail + Slack:** ver [ALERTAS.md](ALERTAS.md)
 - Em produção: apenas `@somente-leitura` — nunca enviar formulários
 
 ## Regras

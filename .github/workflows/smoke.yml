@@ -1,4 +1,5 @@
 # Biweekly production smoke (read-only) — Mondays and Thursdays 09:00 America/Sao_Paulo
+# Alerts: GitHub e-mail (Actions failures) + Slack Incoming Webhook (secret SLACK_WEBHOOK_URL)
 name: Smoke Laborit
 
 on:
@@ -26,6 +27,7 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Run smoke (Chromium only)
+        id: smoke
         run: npx playwright test --project=chromium
         env:
           CI: true
@@ -37,3 +39,17 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+      - name: Notify Slack on failure
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL secret not set — skipping Slack notify"
+            exit 0
+          fi
+          PAYLOAD=$(printf '%s' "{
+            \"text\": \":x: *Smoke Laborit falhou*\\n• Repo: \`${{ github.repository }}\`\\n• Branch: \`${{ github.ref_name }}\`\\n• Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\\n• Site: https://www.laborit.com.br/\"
+          }")
+          curl -sS -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"
