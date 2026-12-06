@@ -1,7 +1,7 @@
 {
-  "name": "lab",
+  "name": "site-laborit",
   "version": "1.0.0",
-  "description": "Playwright smoke tests for laborit.com.br",
+  "description": "Site Laborit — Playwright smoke tests for laborit.com.br",
   "scripts": {
     "test": "playwright test --project=chromium",
     "test:all": "playwright test",

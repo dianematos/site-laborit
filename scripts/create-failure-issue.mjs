@@ -14,7 +14,7 @@ const failures = readFailures(process.env.PLAYWRIGHT_JSON_REPORT || 'test-result
 
 function buildBody(items) {
   const lines = [
-    '## Smoke Laborit — falha automática',
+    '## Smoke Site Laborit — falha automática',
     '',
     `- **Site:** ${site}`,
     `- **Run:** ${runUrl || '(unavailable)'}`,
@@ -52,7 +52,7 @@ function buildBody(items) {
   }
 
   lines.push('---');
-  lines.push('_Issue criada automaticamente pelo workflow Smoke Laborit._');
+  lines.push('_Issue criada automaticamente pelo workflow Smoke Site Laborit._');
   return lines.join('\n');
 }
 

@@ -1,7 +1,7 @@
 # Biweekly production smoke (read-only) — Mondays and Thursdays 09:00 America/Sao_Paulo
 # On failure: e-mail (GitHub) + artifacts + GitHub Issue with description/evidence links
 # Optional: Slack if secret SLACK_WEBHOOK_URL is set
-name: Smoke Laborit
+name: Smoke Site Laborit
 
 on:
   schedule:

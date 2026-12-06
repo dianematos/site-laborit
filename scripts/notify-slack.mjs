@@ -31,7 +31,7 @@ const failureLines =
       });
 
 const mrkdwn = [
-  ':x: *Smoke Laborit falhou*',
+  ':x: *Smoke Site Laborit falhou*',
   '',
   `• *Repo:* \`${repo}\``,
   `• *Branch:* \`${branch}\``,
@@ -45,12 +45,13 @@ const mrkdwn = [
 ].join('\n');
 
 const payload = {
-  text: `Smoke Laborit falhou (${failures.length || '?'} cenário(s)) — ${runUrl}`,
+  text: `Smoke Site Laborit falhou (${failures.length || '?'} cenário(s)) — ${runUrl}`,
   blocks: [
     {
       type: 'header',
-      text: { type: 'plain_text', text: 'Smoke Laborit falhou', emoji: true },
+      text: { type: 'plain_text', text: 'Smoke Site Laborit falhou', emoji: true },
     },
+
     {
       type: 'section',
       text: { type: 'mrkdwn', text: mrkdwn.slice(0, 2900) },

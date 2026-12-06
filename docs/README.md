@@ -1,4 +1,4 @@
-# Documentação de testes
+# Site Laborit — documentação de testes
 
 Cenários em **Gherkin** (BDD) do site [laborit.com.br](https://www.laborit.com.br/).
 

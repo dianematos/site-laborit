@@ -1,4 +1,4 @@
-# Alertas e evidência
+# Site Laborit — alertas e evidência
 
 Quando o smoke falhar no GitHub Actions (seg/qui ou run manual):
 

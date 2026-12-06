@@ -1,4 +1,4 @@
-# Laborit — automação E2E
+# Site Laborit — automação E2E
 
 Smoke tests com **Playwright + TypeScript + Page Object Model (POM)** no site [laborit.com.br](https://www.laborit.com.br/).
 
@@ -54,7 +54,7 @@ Cenários em Gherkin (BDD): [docs/README.md](docs/README.md).
 ## Estrutura
 
 ```
-lab/
+site-laborit/
 ├── .github/workflows/smoke.yml   # Cron seg/qui + alertas
 ├── docs/
 │   ├── README.md                 # Índice Gherkin
