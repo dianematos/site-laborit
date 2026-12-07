@@ -9,7 +9,7 @@ Objetivo: detectar regressões visíveis **sem alterar dados em produção**. A 
 | Remoto | URL |
 |---|---|
 | Cursor Origin | [cursor.com/codebase/laborit/site-laborit](https://cursor.com/codebase/laborit/site-laborit) |
-| GitHub (Actions) | [github.com/dianematos/site-laborit](https://github.com/dianematos/site-laborit) (privado) |
+| GitHub (Actions) | [github.com/dianematos/site-laborit](https://github.com/dianematos/site-laborit) (público) |
 
 ```bash
 git push origin main    # Cursor
