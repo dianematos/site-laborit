@@ -35,7 +35,7 @@ Screenshot e vídeo ficam no artifact `test-results`.
 3. **Não cole o webhook no chat nem no código**
 
 ```bash
-gh secret set SLACK_WEBHOOK_URL -R dianematos/lab
+gh secret set SLACK_WEBHOOK_URL -R dianematos/site-laborit
 ```
 
 ## Issue automática
